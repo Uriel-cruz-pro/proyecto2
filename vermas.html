@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del Producto | Jenny Glam Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                Jenny Glam Studio
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="banner-pagina">
+
+        <div class="container">
+
+            <h1>Detalle del Producto</h1>
+
+            <p>
+                Información completa del producto seleccionado.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="container py-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <img
+                    id="imagenProducto"
+                    class="img-fluid rounded shadow">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <h2 id="nombreProducto"></h2>
+
+                <h3 class="text-danger"
+                    id="precioProducto">
+                </h3>
+
+                <p id="existenciaProducto"></p>
+
+                <hr>
+
+                <p id="descripcionProducto"></p>
+
+                <a
+                    href="https://wa.me/527821234567"
+                    target="_blank"
+                    class="btn btn-success">
+
+                    Solicitar Información
+
+                </a>
+
+                <a
+                    href="catalogo.html"
+                    class="btn btn-secondary">
+
+                    Volver al Catálogo
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="text-center">
+
+        <h4>Jenny Glam Studio</h4>
+
+        <p>
+            © 2026 Todos los derechos reservados
+        </p>
+
+    </footer>
+
+<script>
+
+const parametros =
+new URLSearchParams(window.location.search);
+
+const producto =
+parametros.get("producto");
+
+const productos = {
+
+    labial:{
+        nombre:"Labial Mate Premium",
+        precio:"$199 MXN",
+        existencia:"Existencia: 25 piezas",
+        descripcion:"Labial profesional de larga duración con acabado mate y resistente al agua.",
+        imagen:"https://images.unsplash.com/photo-1583241800698-9d31f0a2f8f2?w=1200"
+    },
+
+    base:{
+        nombre:"Base Líquida Profesional",
+        precio:"$420 MXN",
+        existencia:"Existencia: 18 piezas",
+        descripcion:"Base líquida con cobertura uniforme y acabado natural.",
+        imagen:"https://images.unsplash.com/photo-1596704017254-9f8f6f5f3d54?w=1200"
+    },
+
+    sombras:{
+        nombre:"Paleta de Sombras Glam",
+        precio:"$599 MXN",
+        existencia:"Existencia: 12 piezas",
+        descripcion:"Paleta profesional con tonos mate y brillantes.",
+        imagen:"https://images.unsplash.com/photo-1631214540242-4f6f96f8c88e?w=1200"
+    },
+
+    rubor:{
+        nombre:"Rubor Profesional",
+        precio:"$250 MXN",
+        existencia:"Existencia: 20 piezas",
+        descripcion:"Rubor de acabado suave para un look natural.",
+        imagen:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200"
+    },
+
+    corrector:{
+        nombre:"Corrector HD",
+        precio:"$299 MXN",
+        existencia:"Existencia: 15 piezas",
+        descripcion:"Corrector de alta definición para cubrir imperfecciones.",
+        imagen:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200"
+    },
+
+    mascara:{
+        nombre:"Máscara de Pestañas",
+        precio:"$350 MXN",
+        existencia:"Existencia: 22 piezas",
+        descripcion:"Volumen y definición para tus pestañas.",
+        imagen:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200"
+    },
+
+    brochas:{
+        nombre:"Kit de Brochas",
+        precio:"$799 MXN",
+        existencia:"Existencia: 10 piezas",
+        descripcion:"Juego completo de brochas profesionales.",
+        imagen:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200"
+    },
+
+    spray:{
+        nombre:"Spray Fijador",
+        precio:"$280 MXN",
+        existencia:"Existencia: 17 piezas",
+        descripcion:"Mantiene el maquillaje intacto por horas.",
+        imagen:"https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?w=1200"
+    },
+
+    shampoo:{
+        nombre:"Shampoo Profesional",
+        precio:"$320 MXN",
+        existencia:"Existencia: 14 piezas",
+        descripcion:"Limpieza profunda y brillo natural.",
+        imagen:"https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=1200"
+    },
+
+    acondicionador:{
+        nombre:"Acondicionador Premium",
+        precio:"$340 MXN",
+        existencia:"Existencia: 13 piezas",
+        descripcion:"Nutrición intensa para un cabello saludable.",
+        imagen:"https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?w=1200"
+    },
+
+    plancha:{
+        nombre:"Plancha Profesional",
+        precio:"$1599 MXN",
+        existencia:"Existencia: 8 piezas",
+        descripcion:"Planchado rápido con acabado brillante.",
+        imagen:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200"
+    },
+
+    secadora:{
+        nombre:"Secadora Profesional",
+        precio:"$1999 MXN",
+        existencia:"Existencia: 6 piezas",
+        descripcion:"Tecnología iónica para secado rápido.",
+        imagen:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200"
+    }
+
+};
+
+const p = productos[producto];
+
+if(p){
+
+    document.getElementById("nombreProducto").innerText =
+    p.nombre;
+
+    document.getElementById("precioProducto").innerText =
+    p.precio;
+
+    document.getElementById("existenciaProducto").innerText =
+    p.existencia;
+
+    document.getElementById("descripcionProducto").innerText =
+    p.descripcion;
+
+    document.getElementById("imagenProducto").src =
+    p.imagen;
+
+}
+
+</script>
+
+</body>
+</html>
